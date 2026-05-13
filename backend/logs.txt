@@ -1,0 +1,42 @@
+
+> dla-registry-backend@2.2.9 dev
+> nodemon src/server.js
+
+[33m[nodemon] 3.1.14[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[32m[nodemon] starting `node src/server.js`[39m
+22:34:50 [[32minfo[39m] Testing database connection...
+[Database] Connection established successfully.
+22:34:50 [[32minfo[39m] Initializing WebSocket server...
+22:34:50 [[32minfo[39m] ✅ WebSocket server initialized at path /ws
+22:34:50 [[32minfo[39m] Starting cron scheduler...
+22:34:50 [[32minfo[39m] Starting cron scheduler...
+22:34:50 [[32minfo[39m] ✅ Cron scheduler started (license, cleanup, compliance)
+22:34:50 [[32minfo[39m] ✅ WebSocket server initialized at path /ws
+22:34:50 [[32minfo[39m] 
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║   🚀 DLA Registry v2.2.9 - Server Started                    ║
+║                                                               ║
+║   Environment: development                                 ║
+║   Port:        3000                                        ║
+║   Frontend:    http://localhost:5173                       ║
+║                                                               ║
+║   Health:      http://localhost:3000/health                     ║
+║   API:         http://localhost:3000/api/v1                     ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+      
+22:34:50 [[32minfo[39m]    WebSocket:     ws://localhost:3001/ws
+22:34:50 [[32minfo[39m] 
+📝 API Documentation: http://localhost:3000/api/v1/docs
+22:34:50 [[32minfo[39m] WebSocket server listening on port 3001
+22:49:58 [[32minfo[39m] Received SIGINT, shutting down gracefully...
+^Cnpm ERR! Lifecycle script `dev` failed with error: 
+npm ERR! Error: command failed 
+npm ERR!   in workspace: dla-registry-backend@2.2.9 
+npm ERR!   at location: C:\dla-registry\backend 
+Terminer le programme de commandes (O/N)�? 
+^CLa syntaxe de la commande n'est pas correcte.

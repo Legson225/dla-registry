@@ -1,0 +1,114 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: dla-registry-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dla_registry_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    networks:
+      - dla-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dla_registry_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: dla-registry-redis-dev
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass dev_redis_password
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - dla-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # pgAdmin - Interface graphique PostgreSQL (optionnel)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: dla-registry-pgadmin-dev
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@djologbaha.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - dla-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - admin
+
+  # Redis Commander - Interface graphique Redis (optionnel)
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: dla-registry-redis-commander-dev
+    restart: unless-stopped
+    environment:
+      REDIS_HOSTS: "local:redis:6379:0:dev_redis_password"
+      HTTP_USER: admin
+      HTTP_PASSWORD: admin
+    ports:
+      - "8081:8081"
+    networks:
+      - dla-network
+    depends_on:
+      redis:
+        condition: service_healthy
+    profiles:
+      - admin
+
+  # Mailhog - Serveur SMTP de test pour emails (optionnel)
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: dla-registry-mailhog-dev
+    restart: unless-stopped
+    ports:
+      - "1025:1025"  # SMTP server
+      - "8025:8025"  # Web UI
+    networks:
+      - dla-network
+    profiles:
+      - mail
+
+volumes:
+  postgres_data:
+    driver: local
+    name: dla-registry-postgres-data-dev
+  redis_data:
+    driver: local
+    name: dla-registry-redis-data-dev
+  pgadmin_data:
+    driver: local
+    name: dla-registry-pgadmin-data-dev
+
+networks:
+  dla-network:
+    driver: bridge
+    name: dla-registry-network-dev

@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <!-- Deep space background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#020818;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#041230;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#020818;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Gold gradient for emblem -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f6d365" />
+      <stop offset="40%" style="stop-color:#fda085" />
+      <stop offset="100%" style="stop-color:#c8970a" />
+    </linearGradient>
+
+    <!-- Gold shine -->
+    <linearGradient id="goldShine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffe88a" />
+      <stop offset="50%" style="stop-color:#d4a017" />
+      <stop offset="100%" style="stop-color:#8a6300" />
+    </linearGradient>
+
+    <!-- Blue neon gradient -->
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00c6ff" />
+      <stop offset="100%" style="stop-color:#0072ff" />
+    </linearGradient>
+
+    <!-- Cyan glow -->
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00f5ff" />
+      <stop offset="100%" style="stop-color:#0080ff" />
+    </linearGradient>
+
+    <!-- Shield gradient -->
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a2a6e" />
+      <stop offset="60%" style="stop-color:#061840" />
+      <stop offset="100%" style="stop-color:#020c2a" />
+    </linearGradient>
+
+    <!-- Glow filters -->
+    <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="blueGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0.4 0.8 0 0.3  0 0.8 1 0 0.5  0 0 0 1 0" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="textShadow">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#00c6ff" flood-opacity="0.8"/>
+    </filter>
+
+    <filter id="goldTextShadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#d4a017" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" fill="url(#bgGrad)" rx="16"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.06">
+    <line x1="0" y1="50" x2="800" y2="50" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="0" y1="100" x2="800" y2="100" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="0" y1="150" x2="800" y2="150" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="0" y1="200" x2="800" y2="200" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="0" y1="250" x2="800" y2="250" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="0" y1="300" x2="800" y2="300" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="0" y1="350" x2="800" y2="350" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="100" y1="0" x2="100" y2="400" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="200" y1="0" x2="200" y2="400" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="300" y1="0" x2="300" y2="400" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="400" y1="0" x2="400" y2="400" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="500" y1="0" x2="500" y2="400" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="600" y1="0" x2="600" y2="400" stroke="#4080ff" stroke-width="0.5"/>
+    <line x1="700" y1="0" x2="700" y2="400" stroke="#4080ff" stroke-width="0.5"/>
+  </g>
+
+  <!-- Outer decorative ring glow (behind shield) -->
+  <circle cx="200" cy="200" r="130" fill="none" stroke="#0050cc" stroke-width="1" opacity="0.3"/>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#003399" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- ═══ EMBLEM / SHIELD ═══ -->
+  <!-- Outer octagonal frame -->
+  <polygon points="200,72 252,86 284,130 284,200 284,270 252,314 200,328 148,314 116,270 116,200 116,130 148,86"
+    fill="none" stroke="url(#goldShine)" stroke-width="2.5" filter="url(#goldGlow)" opacity="0.9"/>
+
+  <!-- Shield body -->
+  <path d="M200,92 L268,115 L268,205 Q268,270 200,308 Q132,270 132,205 L132,115 Z"
+    fill="url(#shieldGrad)" stroke="url(#goldShine)" stroke-width="2"/>
+
+  <!-- Shield inner border -->
+  <path d="M200,102 L258,122 L258,205 Q258,263 200,297 Q142,263 142,205 L142,122 Z"
+    fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.5"/>
+
+  <!-- Globe/World - horizontal rings -->
+  <circle cx="200" cy="197" r="52" fill="none" stroke="url(#cyanGrad)" stroke-width="1.5" filter="url(#blueGlow)" opacity="0.9"/>
+
+  <!-- Globe latitude lines -->
+  <ellipse cx="200" cy="197" rx="52" ry="16" fill="none" stroke="#00c6ff" stroke-width="0.8" opacity="0.5"/>
+  <ellipse cx="200" cy="175" rx="42" ry="10" fill="none" stroke="#00c6ff" stroke-width="0.8" opacity="0.4"/>
+  <ellipse cx="200" cy="219" rx="42" ry="10" fill="none" stroke="#00c6ff" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- Globe vertical meridian -->
+  <ellipse cx="200" cy="197" rx="18" ry="52" fill="none" stroke="#00c6ff" stroke-width="0.8" opacity="0.5"/>
+  <line x1="200" y1="145" x2="200" y2="249" stroke="#00c6ff" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- Key symbol at center of globe -->
+  <g transform="translate(200, 197)" filter="url(#goldGlow)">
+    <!-- Key head (ring) -->
+    <circle cx="-8" cy="-6" r="10" fill="none" stroke="url(#goldShine)" stroke-width="2.5"/>
+    <circle cx="-8" cy="-6" r="5" fill="url(#goldGrad)" opacity="0.6"/>
+    <!-- Key shaft -->
+    <rect x="-2" y="-3" width="22" height="4" rx="2" fill="url(#goldShine)"/>
+    <!-- Key teeth -->
+    <rect x="12" y="1" width="3" height="6" rx="1" fill="url(#goldShine)"/>
+    <rect x="18" y="1" width="3" height="5" rx="1" fill="url(#goldShine)"/>
+  </g>
+
+  <!-- Stars around globe - small dots -->
+  <g fill="#f6d365" opacity="0.8">
+    <circle cx="200" cy="152" r="2" filter="url(#goldGlow)"/>
+    <circle cx="245" cy="165" r="1.5"/>
+    <circle cx="254" cy="197" r="1.5"/>
+    <circle cx="245" cy="229" r="1.5"/>
+    <circle cx="200" cy="242" r="2" filter="url(#goldGlow)"/>
+    <circle cx="155" cy="229" r="1.5"/>
+    <circle cx="146" cy="197" r="1.5"/>
+    <circle cx="155" cy="165" r="1.5"/>
+  </g>
+
+  <!-- Shield top ornament -->
+  <polygon points="200,78 207,90 200,88 193,90" fill="url(#goldShine)" filter="url(#goldGlow)"/>
+
+  <!-- ═══ HORIZONTAL SEPARATOR LINES ═══ -->
+  <!-- Left decorative line -->
+  <line x1="310" y1="200" x2="390" y2="200" stroke="url(#goldGrad)" stroke-width="1" opacity="0.6"/>
+  <circle cx="310" cy="200" r="2" fill="url(#goldGrad)" opacity="0.6"/>
+
+  <!-- Right decorative line -->
+  <line x1="720" y1="200" x2="790" y2="200" stroke="url(#goldGrad)" stroke-width="1" opacity="0.4"/>
+  <circle cx="790" cy="200" r="2" fill="url(#goldGrad)" opacity="0.4"/>
+
+  <!-- ═══ MAIN TITLE TEXT ═══ -->
+
+  <!-- "DJOLOGBAHA" - small elegant label above -->
+  <text x="396" y="130" font-family="'Georgia', 'Times New Roman', serif"
+    font-size="13" font-weight="400" letter-spacing="8"
+    fill="#d4a017" opacity="0.9" filter="url(#goldTextShadow)">DJOLOGBAHA</text>
+
+  <!-- "DLA" - massive primary letters -->
+  <text x="390" y="205" font-family="'Georgia', 'Times New Roman', serif"
+    font-size="88" font-weight="700" letter-spacing="6"
+    fill="url(#goldShine)" filter="url(#goldGlow)">DLA</text>
+
+  <!-- Thin line under DLA -->
+  <line x1="390" y1="215" x2="718" y2="215" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- "REGISTRY" -->
+  <text x="393" y="240" font-family="'Georgia', 'Times New Roman', serif"
+    font-size="22" font-weight="400" letter-spacing="12"
+    fill="url(#blueGrad)" filter="url(#textShadow)">REGISTRY</text>
+
+  <!-- Subtitle -->
+  <text x="393" y="272" font-family="'Georgia', 'Times New Roman', serif"
+    font-size="11" font-weight="400" letter-spacing="3.5"
+    fill="#6890cc" opacity="0.85">DIRECTION INTERNATIONALE DES LICENCES</text>
+
+  <!-- Version badge -->
+  <rect x="393" y="290" width="62" height="20" rx="4"
+    fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.6"/>
+  <text x="424" y="304" font-family="'Georgia', 'Times New Roman', serif"
+    font-size="10" font-weight="400" letter-spacing="2"
+    fill="#d4a017" text-anchor="middle" opacity="0.8">v 2.2.9</text>
+
+  <!-- ═══ BOTTOM DECORATIVE BAND ═══ -->
+  <!-- Bottom gold rule -->
+  <line x1="40" y1="352" x2="760" y2="352" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.35"/>
+  <line x1="40" y1="356" x2="760" y2="356" stroke="#0060cc" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Bottom tagline -->
+  <text x="400" y="375" font-family="'Georgia', 'Times New Roman', serif"
+    font-size="10" letter-spacing="4" fill="#4070aa" text-anchor="middle" opacity="0.7">
+    SECURING · LICENSING · INNOVATING
+  </text>
+
+  <!-- Corner ornaments -->
+  <g stroke="url(#goldGrad)" stroke-width="1.2" fill="none" opacity="0.4">
+    <polyline points="28,28 28,50 50,50"/>
+    <polyline points="772,28 772,50 750,50"/>
+    <polyline points="28,372 28,350 50,350"/>
+    <polyline points="772,372 772,350 750,350"/>
+  </g>
+
+  <!-- Small decorative dots -->
+  <circle cx="380" cy="200" r="3" fill="url(#goldGrad)" opacity="0.7"/>
+  <circle cx="376" cy="200" r="1.5" fill="url(#goldGrad)" opacity="0.4"/>
+
+  <!-- Subtle ambient glow behind shield -->
+  <circle cx="200" cy="200" r="110" fill="#0040aa" opacity="0.07" filter="url(#softGlow)"/>
+</svg>

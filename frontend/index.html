@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ═══ SEO ═══ -->
+    <meta name="description" content="DLA Registry v2.2.9 — Direction Internationale des Licences d'Applications. License Management as a Service." />
+    <meta name="author" content="DJOLOGBAHA" />
+    <meta name="keywords" content="DLA Registry, license management, DJOLOGBAHA, LMaaS" />
+    <meta name="theme-color" content="#020818" />
+
+    <!-- ═══ Favicons ═══ -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+
+    <!-- ═══ Apple / iOS ═══ -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="DLA Registry" />
+
+    <!-- ═══ Android / PWA ═══ -->
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- ═══ Open Graph ═══ -->
+    <meta property="og:title" content="DLA Registry — Direction Internationale des Licences" />
+    <meta property="og:description" content="License Management as a Service · 15 languages" />
+    <meta property="og:image" content="/logo-full-800x400.png" />
+    <meta property="og:type" content="website" />
+
+    <!-- ═══ Langue dynamique (détectée par i18next au runtime) ═══ -->
+    <script>
+      (function() {
+        var saved = localStorage.getItem('dla_language');
+        var lang  = saved || navigator.language?.split('-')[0] || 'fr';
+        var supported = ['fr','en','es','pt','ar','zh','ru','de','ja','hi','it','tr','ko','sw','id'];
+        if (!supported.includes(lang)) lang = 'fr';
+        document.documentElement.lang = lang;
+        document.documentElement.dir  = lang === 'ar' ? 'rtl' : 'ltr';
+      })();
+    </script>
+
+    <title>DLA Registry — Direction Internationale des Licences</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

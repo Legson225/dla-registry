@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DLA Registry - Logo Integration Guide</title>
+<style>
+body { font-family: Georgia, serif; background: #020818; color: #94a3b8; padding: 40px; }
+h1 { color: #d4a017; } h2 { color: #60a5fa; border-bottom: 1px solid #1e3a5f; padding-bottom: 8px; }
+code { background: #0f172a; color: #00c6ff; padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+pre { background: #0f172a; padding: 20px; border-radius: 8px; color: #94a3b8; overflow-x: auto; border: 1px solid #1e3a5f; }
+</style>
+</head>
+<body>
+<h1>🏢 DLA Registry — Logo Integration</h1>
+<h2>1. HTML &lt;head&gt; — Copier dans index.html</h2>
+<pre><code>&lt;link rel="icon" type="image/x-icon" href="/favicon.ico"&gt;
+&lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"&gt;
+&lt;link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"&gt;
+&lt;link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"&gt;
+&lt;link rel="manifest" href="/site.webmanifest"&gt;
+&lt;meta name="theme-color" content="#020818"&gt;</code></pre>
+<h2>2. Placer les fichiers dans</h2>
+<pre>C:\dla-registry\frontend\public\</pre>
+<h2>3. Fichiers inclus</h2>
+<pre>
+favicon.ico          → Navigateurs (16/32/48/64px)
+favicon-16x16.png    → Onglets navigateur
+favicon-32x32.png    → Barre de favoris
+favicon-96x96.png    → Google
+favicon-180x180.png  → iPhone/iPad
+favicon-192x192.png  → Android
+favicon-512x512.png  → PWA splash screen
+apple-touch-icon.png → iOS home screen
+logo-full-800x400.png → Logo complet horizontal
+logo-512x512.png     → Carré (profil, avatar)
+logo-256x256.png     → Taille medium
+logo.svg             → Vectoriel (infinite resolution)
+site.webmanifest     → PWA manifest
+</pre>
+</body>
+</html>

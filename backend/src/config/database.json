@@ -1,0 +1,22 @@
+{
+  "development": {
+    "username": "postgres",
+    "password": "Usi2ne2De69",
+    "database": "dla_registry",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "dialect": "postgres"
+  },
+  "test": {
+    "username": "postgres",
+    "password": "Usi2ne2De69",
+    "database": "dla_registry_test",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "dialect": "postgres"
+  },
+  "production": {
+    "use_env_variable": "DATABASE_URL",
+    "dialect": "postgres"
+  }
+}
